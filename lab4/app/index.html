@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Генератор карток самоперевірки (Local LLM)</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <h1>Генератор карток самоперевірки за конспектом</h1>
+    <p class="subtitle">Вставте фрагмент лекції чи документації — локальна LLM сформує картки «Питання — Відповідь» українською мовою.</p>
+
+    <div class="grid">
+      <label>Адреса OpenAI-сумісного API
+        <input id="baseUrl" value="http://localhost:11434/v1">
+      </label>
+      <label>Локальна модель
+        <input id="model" value="qwen3:1.7b">
+      </label>
+      <label>Режим генерації
+        <select id="mode">
+          <option value="cards">Картки (Питання — Відповідь)</option>
+          <option value="quiz">Тест із 3 варіантами відповіді</option>
+          <option value="summary">Коротке резюме у 3 тезах</option>
+        </select>
+      </label>
+      <label>Кількість елементів
+        <select id="count">
+          <option value="3">3 шт.</option>
+          <option value="5" selected>5 шт.</option>
+          <option value="7">7 шт.</option>
+        </select>
+      </label>
+    </div>
+
+    <label>Текст конспекту (до 4000 символів)
+      <textarea id="sourceText" placeholder="Вставте сюди текст лекції, визначення або технічний опис..."></textarea>
+    </label>
+
+    <div class="actions">
+      <button id="generateBtn">Згенерувати</button>
+      <button id="stopBtn" class="secondary" disabled>Зупинити</button>
+      <button id="clearBtn" class="secondary">Очистити</button>
+      <span id="status" class="status">Готово до роботи</span>
+    </div>
+  </div>
+
+  <div id="errorBox" class="error-box"></div>
+
+  <div class="card" id="resultCard" style="display: none;">
+    <div id="output" class="output"></div>
+    <div id="stats" class="stats"></div>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
